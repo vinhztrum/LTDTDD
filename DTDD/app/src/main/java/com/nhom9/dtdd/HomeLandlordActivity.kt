@@ -106,6 +106,14 @@ class HomeLandlordActivity : AppCompatActivity() {
         super.onResume()
         MotelRepository.init(this)
         refreshAllUI()
+        CloudSyncManager.startAutoSync(this) {
+            refreshAllUI()
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        CloudSyncManager.stopAutoSync()
     }
 
     private fun refreshAllUI() {

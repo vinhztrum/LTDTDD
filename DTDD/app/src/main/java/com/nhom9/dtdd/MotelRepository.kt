@@ -99,6 +99,7 @@ object MotelRepository {
 
     fun save(context: Context) {
         saveLocalOnly(context)
+        CloudSyncManager.pushNow(context)
     }
 
     fun saveLocalOnly(context: Context) {
