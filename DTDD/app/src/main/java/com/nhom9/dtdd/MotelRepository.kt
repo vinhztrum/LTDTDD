@@ -80,10 +80,11 @@ object MotelRepository {
 
     fun init(context: Context) {
         if (isLoaded) return
+        isLoaded = true
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         if (!prefs.getBoolean(KEY_INITIALIZED, false)) {
             seedDefaults()
-            save(context)
+            saveLocalOnly(context)
             prefs.edit().putBoolean(KEY_INITIALIZED, true).apply()
         } else {
             electricPrice = prefs.getLong(KEY_ELECTRIC_PRICE, 3500L)
@@ -92,9 +93,11 @@ object MotelRepository {
             meterRecordedCount = prefs.getInt(KEY_METER_RECORDED_COUNT, 8)
             loadRoomsFromJson(prefs.getString(KEY_ROOMS_JSON, null))
             loadMaintFromJson(prefs.getString(KEY_MAINT_JSON, null))
-            if (rooms.isEmpty()) seedDefaults()
+            if (rooms.isEmpty()) {
+                seedDefaults()
+                saveLocalOnly(context)
+            }
         }
-        isLoaded = true
     }
 
     fun save(context: Context) {
