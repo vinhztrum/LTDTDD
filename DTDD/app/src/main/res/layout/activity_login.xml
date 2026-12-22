@@ -1,91 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_screen"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
 
-        <!-- ============================== -->
-        <!-- HEADER NHÀ TRỌ XANH -->
-        <!-- ============================== -->
-
+        <!-- ======================================================= -->
+        <!-- HERO HEADER CONG MỀM MẠI + LOGO VECTOR NHÀ TRỌ XANH -->
+        <!-- ======================================================= -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="210dp"
-            android:background="@color/primary_green"
+            android:layout_height="236dp"
+            android:background="@drawable/bg_header_hero"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp">
+            android:paddingHorizontal="24dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="34dp">
 
-            <!-- Logo -->
             <FrameLayout
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:background="@drawable/bg_logo_gold">
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:background="@drawable/bg_logo_gold"
+                android:elevation="4dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:layout_gravity="center"
-                    android:text="⌂"
-                    android:textColor="@color/primary_green"
-                    android:textSize="30sp" />
-
+                    android:contentDescription="Logo Nhà Trọ Xanh"
+                    android:src="@drawable/ic_brand_house"
+                    app:tint="@color/primary_green_dark" />
             </FrameLayout>
 
-            <!-- Tên ứng dụng -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:letterSpacing="0.01"
                 android:text="Nhà Trọ Xanh"
                 android:textColor="@color/white"
-                android:textSize="22sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <!-- Mô tả -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Quản lý khu trọ dễ dàng"
+                android:layout_marginTop="5dp"
+                android:text="Nền tảng quản lý &amp; vận hành khu trọ thông minh"
                 android:textColor="@color/text_subtitle_on_green"
                 android:textSize="13sp" />
-
         </LinearLayout>
 
-
-        <!-- ============================== -->
-        <!-- NỘI DUNG ĐĂNG NHẬP -->
-        <!-- ============================== -->
-
+        <!-- ======================================================= -->
+        <!-- THẺ ĐĂNG NHẬP NỔI (FLOATING CARD) ĐỒNG BỘ 3 VAI TRÒ -->
+        <!-- ======================================================= -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="18dp"
+            android:layout_marginTop="-28dp"
+            android:background="@drawable/bg_card_rounded16"
+            android:elevation="3dp"
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- ============================== -->
             <!-- THANH CHUYỂN ĐỔI 3 VAI TRÒ -->
-            <!-- ============================== -->
-
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginBottom="18dp"
+                android:layout_height="46dp"
+                android:layout_marginBottom="20dp"
                 android:background="@drawable/bg_tab_track"
                 android:orientation="horizontal"
                 android:padding="4dp">
 
-                <!-- TAB CHỦ TRỌ -->
                 <TextView
                     android:id="@+id/tabLandlord"
                     android:layout_width="0dp"
@@ -99,7 +96,6 @@
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
-                <!-- TAB KHÁCH THUÊ -->
                 <TextView
                     android:id="@+id/tabTenant"
                     android:layout_width="0dp"
@@ -112,7 +108,6 @@
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
-                <!-- TAB ADMIN -->
                 <TextView
                     android:id="@+id/tabAdmin"
                     android:layout_width="0dp"
@@ -124,20 +119,34 @@
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
-
             </LinearLayout>
-
 
             <!-- ================================= -->
             <!-- FORM 1: ĐĂNG NHẬP CHỦ TRỌ -->
             <!-- ================================= -->
-
             <LinearLayout
                 android:id="@+id/layoutLandlordForm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="visible">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Chào mừng Chủ trọ"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="Quản lý phòng, hóa đơn, công tơ AI và bảo trì"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12.5sp" />
 
                 <!-- SỐ ĐIỆN THOẠI -->
                 <LinearLayout
@@ -152,26 +161,25 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Số điện thoại"
+                        android:text="Số điện thoại đăng ký"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="11.5sp" />
 
                     <EditText
                         android:id="@+id/edtPhoneLandlord"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="36dp"
                         android:layout_marginTop="2dp"
                         android:background="@null"
                         android:hint="Nhập số điện thoại"
                         android:inputType="phone"
                         android:padding="0dp"
+                        android:singleLine="true"
                         android:text="0912 345 678"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
-
 
                 <!-- MẬT KHẨU CHỦ TRỌ -->
                 <LinearLayout
@@ -188,101 +196,110 @@
                         android:layout_height="wrap_content"
                         android:text="Mật khẩu"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="11.5sp" />
 
                     <EditText
                         android:id="@+id/edtPasswordLandlord"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="36dp"
                         android:layout_marginTop="2dp"
                         android:background="@null"
                         android:hint="Nhập mật khẩu"
                         android:inputType="textPassword"
                         android:padding="0dp"
+                        android:singleLine="true"
                         android:text="12345678"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
 
-
-                <!-- QUÊN MẬT KHẨU -->
                 <TextView
                     android:id="@+id/tvForgotPassLandlord"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
-                    android:layout_marginBottom="14dp"
+                    android:layout_marginBottom="16dp"
                     android:paddingVertical="4dp"
                     android:text="Quên mật khẩu?"
                     android:textColor="@color/primary_green"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
-
-                <!-- NÚT ĐĂNG NHẬP CHỦ TRỌ -->
                 <TextView
                     android:id="@+id/btnLoginLandlord"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="50dp"
                     android:background="@drawable/bg_btn_primary"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
-                    android:text="Đăng nhập"
+                    android:text="Đăng nhập Chủ trọ"
                     android:textColor="@color/white"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-
-                <!-- HOẶC -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginVertical="14dp"
+                    android:layout_marginVertical="12dp"
                     android:text="hoặc"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
+                    android:textSize="12.5sp" />
 
-
-                <!-- NHẬN OTP -->
                 <TextView
                     android:id="@+id/btnOtpSms"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:background="@drawable/bg_btn_outline"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
                     android:text="Nhận mã OTP qua SMS"
                     android:textColor="@color/primary_green"
-                    android:textSize="15sp"
+                    android:textSize="14.5sp"
                     android:textStyle="bold" />
 
-
-                <!-- CHUYỂN SANG KHÁCH THUÊ -->
                 <TextView
                     android:id="@+id/tvSwitchToTenantHint"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
+                    android:layout_marginTop="16dp"
                     android:gravity="center"
                     android:paddingVertical="6dp"
-                    android:text="Khách mới? Nhập mã phòng do chủ trọ cấp"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
+                    android:text="Khách mới? Nhập mã phòng do chủ trọ cấp ›"
+                    android:textColor="@color/primary_green"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </LinearLayout>
-
 
             <!-- ================================= -->
             <!-- FORM 2: ĐĂNG NHẬP KHÁCH THUÊ -->
             <!-- ================================= -->
-
             <LinearLayout
                 android:id="@+id/layoutTenantForm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Không gian Khách thuê"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="Xem hóa đơn QR, gửi bảo trì, nhận bưu kiện &amp; hợp đồng"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12.5sp" />
 
                 <!-- MÃ PHÒNG -->
                 <LinearLayout
@@ -297,32 +314,31 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mã phòng"
+                        android:text="Mã phòng được cấp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="11.5sp" />
 
                     <EditText
                         android:id="@+id/edtRoomCode"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="36dp"
                         android:layout_marginTop="2dp"
                         android:background="@null"
-                        android:hint="VD: SP203"
+                        android:hint="VD: SP203, 105, 302"
                         android:inputType="textCapCharacters"
                         android:padding="0dp"
+                        android:singleLine="true"
                         android:text="SP203"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
-
 
                 <!-- MẬT KHẨU KHÁCH THUÊ -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="36dp"
+                    android:layout_marginBottom="18dp"
                     android:background="@drawable/bg_card_input"
                     android:orientation="vertical"
                     android:paddingHorizontal="16dp"
@@ -331,60 +347,57 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mật khẩu"
+                        android:text="Mật khẩu phòng"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="11.5sp" />
 
                     <EditText
                         android:id="@+id/edtPasswordTenant"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="36dp"
                         android:layout_marginTop="2dp"
                         android:background="@null"
                         android:hint="Nhập mật khẩu"
                         android:inputType="textPassword"
                         android:padding="0dp"
+                        android:singleLine="true"
                         android:text="12345678"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
 
-
-                <!-- NÚT ĐĂNG NHẬP KHÁCH THUÊ -->
                 <TextView
                     android:id="@+id/btnLoginTenant"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginBottom="36dp"
+                    android:layout_height="50dp"
+                    android:layout_marginBottom="12dp"
                     android:background="@drawable/bg_btn_primary"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
-                    android:text="Đăng nhập"
+                    android:text="Vào phòng của tôi"
                     android:textColor="@color/white"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-
-                <!-- QUÊN MẬT KHẨU KHÁCH THUÊ -->
                 <TextView
                     android:id="@+id/btnForgotPassTenant"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:background="@drawable/bg_btn_outline"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
-                    android:text="Quên mật khẩu?"
+                    android:text="Liên hệ chủ trọ cấp lại mã"
                     android:textColor="@color/primary_green"
-                    android:textSize="15sp"
+                    android:textSize="14.5sp"
                     android:textStyle="bold" />
-
             </LinearLayout>
-
 
             <!-- ================================= -->
             <!-- FORM 3: ĐĂNG NHẬP ADMIN -->
             <!-- ================================= -->
-
             <LinearLayout
                 android:id="@+id/layoutAdminForm"
                 android:layout_width="match_parent"
@@ -392,26 +405,43 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <!-- TIÊU ĐỀ ADMIN -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="Quản trị hệ thống"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFillDemoAdmin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/bg_emphasis_badge"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="Điền nhanh Demo"
+                        android:textColor="@color/primary_green"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="Đăng nhập quản trị hệ thống"
-                    android:textColor="@color/primary_green"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-
-                <!-- MÔ TẢ -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp"
-                    android:text="Dành riêng cho quản trị viên Nhà Trọ Xanh"
+                    android:layout_marginBottom="16dp"
+                    android:text="Giám sát chuỗi nhà trọ, tài khoản, phân quyền &amp; báo cáo"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
+                    android:textSize="12.5sp" />
 
                 <!-- EMAIL ADMIN -->
                 <LinearLayout
@@ -426,34 +456,32 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Email quản trị"
+                        android:text="Email quản trị viên"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="11.5sp" />
 
                     <EditText
                         android:id="@+id/edtEmailAdmin"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="36dp"
                         android:layout_marginTop="2dp"
-                        android:background="@null"
-                        android:hint="Nhập email Admin"
-                        android:inputType="textEmailAddress"
                         android:autofillHints="emailAddress"
+                        android:background="@null"
+                        android:hint="admin@nhatroxanh.vn"
                         android:importantForAutofill="yes"
-                        android:singleLine="true"
+                        android:inputType="textEmailAddress"
                         android:padding="0dp"
+                        android:singleLine="true"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
-
 
                 <!-- MẬT KHẨU ADMIN -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="14dp"
                     android:background="@drawable/bg_card_input"
                     android:orientation="vertical"
                     android:paddingHorizontal="16dp"
@@ -462,66 +490,76 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mật khẩu"
+                        android:text="Mật khẩu quản trị"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="11.5sp" />
 
                     <EditText
                         android:id="@+id/edtPasswordAdmin"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="36dp"
                         android:layout_marginTop="2dp"
+                        android:autofillHints="password"
                         android:background="@null"
                         android:hint="Nhập mật khẩu Admin"
-                        android:inputType="textPassword"
-                        android:autofillHints="password"
                         android:importantForAutofill="yes"
-                        android:singleLine="true"
+                        android:inputType="textPassword"
                         android:padding="0dp"
+                        android:singleLine="true"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
 
-
-                <!-- THÔNG TIN BẢO MẬT -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="20dp"
-                    android:text="Chỉ tài khoản quản trị được cấp quyền mới có thể đăng nhập."
+                    android:layout_marginBottom="16dp"
+                    android:text="🔒 Chỉ tài khoản quản trị được phân quyền mới có thể truy cập."
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
-
-                <!-- NÚT ĐĂNG NHẬP ADMIN -->
                 <TextView
                     android:id="@+id/btnLoginAdmin"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="50dp"
                     android:background="@drawable/bg_btn_primary"
+                    android:clickable="true"
                     android:contentDescription="Đăng nhập với quyền Admin"
+                    android:focusable="true"
                     android:gravity="center"
-                    android:text="Đăng nhập Admin"
+                    android:text="Đăng nhập Quản trị viên"
                     android:textColor="@color/white"
                     android:textSize="15sp"
                     android:textStyle="bold" />
-
-
-                <!-- GHI CHÚ -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:gravity="center"
-                    android:text="Nhà Trọ Xanh - Hệ thống quản trị"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-
             </LinearLayout>
-
         </LinearLayout>
+
+        <!-- FOOTER NHẬN DIỆN THƯƠNG HIỆU ĐỒNG BỘ -->
+        <TextView
+            android:id="@+id/btnSyncConfig"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_emphasis_badge"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="7dp"
+            android:text="⚙ Đồng bộ Server: Chạm để cấu hình"
+            android:textColor="@color/primary_green"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="© 2026 Nhà Trọ Xanh · Hệ sinh thái quản lý lưu trú"
+            android:textColor="@color/text_nav_inactive"
+            android:textSize="12sp" />
 
     </LinearLayout>
 

@@ -37,6 +37,14 @@ class LoginActivity : AppCompatActivity() {
             selectAdminTab()
         }
 
+        binding.tvFillDemoAdmin.setOnClickListener {
+            binding.edtEmailAdmin.setText("admin@nhatroxanh.vn")
+            binding.edtPasswordAdmin.setText("Admin@123")
+            binding.edtEmailAdmin.error = null
+            binding.edtPasswordAdmin.error = null
+            Toast.makeText(this, "Đã điền tài khoản Admin Demo", Toast.LENGTH_SHORT).show()
+        }
+
 // Xử lý đăng nhập Admin
         binding.btnLoginAdmin.setOnClickListener {
 
@@ -124,6 +132,24 @@ class LoginActivity : AppCompatActivity() {
 
         binding.btnForgotPassTenant.setOnClickListener {
             Toast.makeText(this, "Vui lòng liên hệ chủ trọ (0912 345 678) để cấp lại mật khẩu phòng", Toast.LENGTH_SHORT).show()
+        }
+
+        // Cấu hình đồng bộ nhiều máy (Server LAN / Firebase)
+        binding.btnSyncConfig.setOnClickListener {
+            CloudSyncManager.showConfigDialog(this) {
+                updateSyncBadge()
+            }
+        }
+        CloudSyncManager.pullNow(this) { _, _ ->
+            updateSyncBadge()
+        }
+    }
+
+    private fun updateSyncBadge() {
+        binding.btnSyncConfig.text = if (CloudSyncManager.isConnected) {
+            "● Đã đồng bộ Server (chạm để đổi IP)"
+        } else {
+            "⚙ Đồng bộ Server: Offline (chạm để cấu hình)"
         }
     }
 

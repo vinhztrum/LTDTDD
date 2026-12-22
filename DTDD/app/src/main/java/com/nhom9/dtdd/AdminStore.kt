@@ -39,14 +39,35 @@ object AdminStore {
             email = "vinh@gmail.com",
             phone = "0930123456",
             role = "KHACH_THUE"
+        ),
+        AdminUser(
+            id = "U004",
+            name = "Nguyễn Văn An",
+            email = "an.nguyen@gmail.com",
+            phone = "0905112233",
+            role = "KHACH_THUE"
+        ),
+        AdminUser(
+            id = "U005",
+            name = "Trần Thị Mai",
+            email = "mai.tran@gmail.com",
+            phone = "0914223344",
+            role = "KHACH_THUE"
+        ),
+        AdminUser(
+            id = "U006",
+            name = "Lê Quang Minh",
+            email = "qminh.le@gmail.com",
+            phone = "0944778899",
+            role = "KHACH_THUE"
         )
     )
 
     val properties = mutableListOf(
         AdminProperty(
             id = "NT001",
-            name = "Nhà Trọ Xanh",
-            address = "Đà Nẵng",
+            name = "Nhà Trọ Xanh - Cơ sở Hải Châu",
+            address = "48 Cao Thắng, Quận Hải Châu, TP. Đà Nẵng",
             ownerId = "U002"
         )
     )
@@ -103,44 +124,104 @@ object AdminStore {
     }
 
     fun save(context: android.content.Context) {
+        saveLocalOnly(context)
+        CloudSyncManager.pushNow(context)
+    }
+
+    fun saveLocalOnly(context: android.content.Context) {
         val prefs = context.getSharedPreferences(
             PREF_NAME,
             android.content.Context.MODE_PRIVATE
         )
 
-        val userArray = org.json.JSONArray()
+        prefs.edit()
+            .putString("users", exportUsersJson().toString())
+            .putString("properties", exportPropertiesJson().toString())
+            .apply()
+    }
 
+    fun exportUsersJson(): org.json.JSONArray {
+        val userArray = org.json.JSONArray()
         users.forEach { user ->
             val obj = org.json.JSONObject()
-
             obj.put("id", user.id)
             obj.put("name", user.name)
             obj.put("email", user.email)
             obj.put("phone", user.phone)
             obj.put("role", user.role)
             obj.put("active", user.active)
-
             userArray.put(obj)
         }
+        return userArray
+    }
 
+    fun exportPropertiesJson(): org.json.JSONArray {
         val propertyArray = org.json.JSONArray()
-
         properties.forEach { property ->
             val obj = org.json.JSONObject()
-
             obj.put("id", property.id)
             obj.put("name", property.name)
             obj.put("address", property.address)
             obj.put("ownerId", property.ownerId)
             obj.put("active", property.active)
-
             propertyArray.put(obj)
         }
+        return propertyArray
+    }
 
-        prefs.edit()
-            .putString("users", userArray.toString())
-            .putString("properties", propertyArray.toString())
-            .apply()
+    fun importUsersJson(array: org.json.JSONArray) {
+        if (array.length() == 0) return
+        users.clear()
+        for (i in 0 until array.length()) {
+            val obj = array.getJSONObject(i)
+            users.add(
+                AdminUser(
+                    id = obj.optString("id", "U$i"),
+                    name = obj.optString("name", ""),
+                    email = obj.optString("email", ""),
+                    phone = obj.optString("phone", ""),
+                    role = obj.optString("role", "KHACH_THUE"),
+                    active = obj.optBoolean("active", true)
+                )
+            )
+        }
+    }
+
+    fun importPropertiesJson(array: org.json.JSONArray) {
+        if (array.length() == 0) return
+        properties.clear()
+        for (i in 0 until array.length()) {
+            val obj = array.getJSONObject(i)
+            properties.add(
+                AdminProperty(
+                    id = obj.optString("id", "NT$i"),
+                    name = obj.optString("name", ""),
+                    address = obj.optString("address", ""),
+                    ownerId = obj.optString("ownerId", "U002"),
+                    active = obj.optBoolean("active", true)
+                )
+            )
+        }
+    }
+
+    fun exportAuditsJson(context: android.content.Context): org.json.JSONArray {
+        val items = audit(context)
+        val arr = org.json.JSONArray()
+        items.forEach { arr.put(it) }
+        return arr
+    }
+
+    fun importAuditsJson(context: android.content.Context, array: org.json.JSONArray) {
+        val prefs = context.getSharedPreferences(
+            PREF_NAME,
+            android.content.Context.MODE_PRIVATE
+        )
+        // AdminStore lưu audit theo thứ tự cũ -> mới, còn Web Admin/JSON lưu mới -> cũ
+        val reversed = org.json.JSONArray()
+        for (i in array.length() - 1 downTo 0) {
+            reversed.put(array.optString(i, ""))
+        }
+        prefs.edit().putString("audit", reversed.toString()).apply()
     }
 
     fun writeAudit(
@@ -169,6 +250,7 @@ object AdminStore {
         prefs.edit()
             .putString("audit", logs.toString())
             .apply()
+        CloudSyncManager.pushNow(context)
     }
 
     fun audit(

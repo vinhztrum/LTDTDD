@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhà Trọ Xanh — Cổng Quản Trị Hệ Thống (Web Admin)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP QUẢN TRỊ VIÊN -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <div class="brand-row">
+        <div class="brand-logo">🏠</div>
+        <div>
+          <div class="brand-title">Nhà Trọ Xanh</div>
+          <div class="brand-sub">Web Admin Portal · Nhóm 9</div>
+        </div>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email Quản trị viên</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="admin@nhatroxanh.vn" value="admin@nhatroxanh.vn" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" value="Admin@123" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Đăng nhập Cổng Quản Trị</button>
+      </form>
+
+      <div class="demo-hint">
+        <div>
+          <strong>Tài khoản Demo:</strong><br>
+          <code>admin@nhatroxanh.vn</code> / <code>Admin@123</code>
+        </div>
+        <button type="button" class="btn btn-outline" style="padding:7px 12px;font-size:12px" onclick="fillDemoAdmin()">Điền nhanh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIAO DIỆN CHÍNH QUẢN TRỊ VIÊN -->
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">🏠</div>
+        <div>
+          <h1>Nhà Trọ Xanh</h1>
+          <p>QUẢN TRỊ VIÊN · ADMIN</p>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+          <span>📊</span> <span>Tổng quan</span>
+        </li>
+        <li class="nav-item" data-page="properties" onclick="navigate('properties')">
+          <span>🏢</span> <span>Khu nhà trọ & Giá</span>
+        </li>
+        <li class="nav-item" data-page="rooms" onclick="navigate('rooms')">
+          <span>🏠</span> <span>Phòng & Khách thuê</span>
+        </li>
+        <li class="nav-item" data-page="invoices" onclick="navigate('invoices')">
+          <span>🧾</span> <span>Hóa đơn & VietQR</span>
+          <span class="nav-badge" id="badgeInvoices">3</span>
+        </li>
+        <li class="nav-item" data-page="maintenance" onclick="navigate('maintenance')">
+          <span>🔧</span> <span>Bảo trì & Sửa chữa</span>
+          <span class="nav-badge" id="badgeMaint">3</span>
+        </li>
+        <li class="nav-item" data-page="green" onclick="navigate('green')">
+          <span>🌱</span> <span>Phòng Xanh & Tủ QR</span>
+        </li>
+        <li class="nav-item" data-page="accounts" onclick="navigate('accounts')">
+          <span>👤</span> <span>Tài khoản & Quyền</span>
+        </li>
+        <li class="nav-item" data-page="audit" onclick="navigate('audit')">
+          <span>📋</span> <span>Nhật ký (Audit Log)</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div>Đang đăng nhập: <strong>admin@nhatroxanh.vn</strong></div>
+        <div style="margin-top:4px;opacity:0.8">Phiên bản 1.0 · Nhóm 9 DTDD</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2 id="pageTitle">Tổng quan hệ thống</h2>
+          <p id="pageSubtitle">Giám sát doanh thu, tỷ lệ lấp đầy và cảnh báo vận hành toàn chuỗi</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline" id="syncStatusBtn" onclick="openSyncModal()" title="Cấu hình đồng bộ Server / Firebase">○ Chế độ Offline</button>
+          <button class="btn btn-outline" onclick="handleLogout()">Đăng xuất</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent"></main>
+    </div>
+  </div>
+
+  <!-- MODAL DÙNG CHUNG -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Chi tiết</h3>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
